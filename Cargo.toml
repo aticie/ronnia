@@ -36,7 +36,8 @@ aes-gcm = "0.10"
 tokio-tungstenite = { version = "0.28", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
 futures-util = { version = "0.3", features = ["sink"] }
 aws-config = "1"
-aws-sdk-s3 = "1"
+# Defaults minus `rustls`, which pulls the legacy rustls 0.21 / rustls-webpki 0.101 client.
+aws-sdk-s3 = { version = "1", default-features = false, features = ["sigv4a", "http-1x", "default-https-client", "rt-tokio"] }
 flate2 = "1"
 tempfile = "3"
 
